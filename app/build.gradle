@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.kongzan.formatmaster'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.kongzan.formatmaster'
+        minSdk 26
+        targetSdk 34
+        versionCode 6
+        versionName '1.3.1'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    packagingOptions {
+        resources.excludes += ['META-INF/*.kotlin_module']
+    }
+
+    // jump3r 源码直接参与编译（lowlevel / mp3 / mpg）；上游命令行 Main.java 依赖桌面 API，排除
+    sourceSets {
+        main {
+            java {
+                srcDirs += ['../third_party/jump3r/src/main/java']
+                exclude 'de/sciss/jump3r/Main.java'
+            }
+        }
+    }
+}
+
+dependencies {
+    // 无第三方二进制依赖：jump3r 已改为 third_party/jump3r 下的源码
+}

@@ -1,0 +1,28 @@
+# Android / Gradle build outputs
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+
+# IDE and OS files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Signing material and credentials (never commit)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+signing.properties
+keystore.properties
+.env
+.env.*
+
+# Logs and temporary files
+*.log
+*.tmp
